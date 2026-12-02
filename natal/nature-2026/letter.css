@@ -1,0 +1,58 @@
+.letter{overflow:hidden;isolation:isolate;padding:50px 35px 55px;background:radial-gradient(ellipse at 0 35%,#edd4a32b,transparent 60%),radial-gradient(ellipse at 100% 75%,#e6cfa84d,transparent 55%),#fff9ed;color:#49372c}
+.letter::before{inset:12px;border:1px solid #b99855;z-index:-1;box-shadow:inset 0 0 35px #c8a76c14}
+.letter-frame{position:absolute;inset:18px;border:1px solid #c6a86b;border-radius:24px 0 24px 0;pointer-events:none;z-index:-1}
+.letter-frame::before,.letter-frame::after{content:'';position:absolute;inset:5px;border:1px solid #d7c49c66;border-radius:20px 0 20px 0}
+.letter-frame::after{inset:10px;border:0;border-top:1px solid #c1a16b;border-bottom:1px solid #c1a16b;border-radius:0}
+.letter-content{position:relative}
+.letter-ornament{position:absolute;pointer-events:none;z-index:2;width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 3px 3px #6f4a1e20)}
+.letter-top{right:-3px;top:-3px;transform:rotate(90deg)}
+.letter-bottom{left:-5px;bottom:-5px;transform:rotate(-90deg);width:145px;height:145px}
+.letter-brand{color:#1c4c3b;text-align:center;line-height:1.1;max-width:180px;margin:0 auto 32px}
+.letter-brand svg{display:block;fill:currentColor;width:64px;height:34px;margin:0 auto 6px}
+.nature-logo{width:165px;height:190px;margin:0 auto;position:relative;overflow:hidden;mix-blend-mode:multiply}
+.nature-logo img{display:block;position:absolute;width:230px;height:auto;max-width:none;left:-34px;top:-20px}
+.letter-brand p{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:23px;margin:0}
+.letter-brand span{font-family:'DM Sans',sans-serif;display:block;font-size:11px;font-weight:600;letter-spacing:.1em;margin-top:5px}
+.salutation{text-align:left;margin:0 0 24px}
+.letter h2{font-family:'Great Vibes','Cormorant Garamond',serif;font-weight:400;font-style:normal;font-size:58px;margin:0 0 6px;line-height:1.1}
+.letter .greeting{font-size:14px;line-height:1.65;color:#294c39;margin:0}
+.letter .greeting br{display:none}
+.letter-recipient{text-align:left;border-left:3px solid #c7a051;padding:2px 0 2px 15px;margin:0 0 26px;color:#294735;line-height:1.6}
+.letter-recipient span{font-size:12px;display:block}.letter-recipient strong{font-family:'Cormorant Garamond',serif;font-size:25px;line-height:1.3;display:block;overflow-wrap:anywhere;margin:3px 0}
+.letter-content>p{font-size:15px;line-height:1.8;margin:20px 0}
+.letter h3{font-size:35px;margin:15px 0 9px;line-height:1.1}
+.letter-content>.organization{font-size:14px;line-height:1.6;margin:0 0 22px}
+.letter .theme{border-top:1px solid #c6a86b77;border-bottom:1px solid #c6a86b77;margin:23px 0 26px;padding:16px 0 19px;background:linear-gradient(90deg,transparent,#e8d2a326,transparent)}
+.letter .theme span{font-size:10px;letter-spacing:.18em}
+.letter .theme p{font-family:'Great Vibes','Cormorant Garamond',serif;font-size:34px;font-style:normal;line-height:1.2;margin:9px 0 0}
+.letter .theme br{display:none}
+.letter .event{border:1px solid #c4a064;border-radius:10px;background:linear-gradient(135deg,#fffdf6,#f4ead3);padding:0 20px 18px;margin:26px 0 29px;box-shadow:0 8px 22px #8c643010;position:relative}
+.event-date{display:flex;align-items:center;gap:15px;text-align:left;padding:20px 0;border-bottom:1px solid #c0a46d66}
+.event-date .day{font-family:'Cormorant Garamond',serif;font-size:64px;line-height:1;margin:0;border-right:1px solid #c0a46d66;padding-right:15px;font-weight:600}
+.event-date .weekday{display:block;font-size:13px;line-height:1.3;margin:0;color:#745b2b}
+.letter .event-date h3{font-size:23px;margin:5px 0 0;line-height:1.2}
+.event-date>svg{width:24px;height:24px;fill:none;stroke:#97773b;stroke-width:1.4;margin-left:auto;flex-shrink:0}
+.letter .event-detail{border-top:0;padding:16px 0;border-bottom:1px solid #c0a46d66;gap:14px}
+.event-detail:last-of-type{border-bottom:0;padding-bottom:20px}
+.letter .event-detail h4{font-size:13px}.letter .event-detail p{font-size:14px;color:#77644b;line-height:1.5;margin-top:2px}
+.letter .event .button{font-size:12px;min-height:45px;border:1px solid #782539;border-radius:3px;margin-top:0;padding:10px 14px}
+.letter .event .maps-button{width:100%;text-decoration:none;color:var(--wine);background:transparent;border-color:#b9975f;margin-bottom:10px}
+.letter .event .small{font-size:11px;margin-top:10px}
+.letter .rule{margin:26px auto;width:120px;background:linear-gradient(90deg,transparent,#b08a40,transparent);position:relative}
+.letter .closing{font-family:'Great Vibes','Cormorant Garamond',serif;font-size:39px;font-weight:400;line-height:1.2;margin:27px 0 8px}
+.letter .closing+p{color:#294c39;font-size:14px;margin:0}
+.letter-content>.signoff{margin:27px 0 30px;font-size:13px;color:#294735}
+.letter .signoff strong{font-size:13px;line-height:1.7;letter-spacing:.04em;margin-top:9px}
+.letter-actions{max-width:245px;margin:0 auto;position:relative;z-index:3}
+.letter-actions .wine{background:transparent;color:var(--wine);border:1px solid #b9975f;font-size:12px;min-height:44px;padding:10px 13px;margin:0}
+.letter-actions #status:empty{display:none}
+#invitation footer.invitation-credit{position:relative;padding:21px 22px 26px;background:#fff9ed;color:#8c795d;font-size:11px;line-height:1.6}
+#invitation .invitation-credit::before{content:'';display:block;width:90px;height:1px;background:linear-gradient(90deg,transparent,#c7ac78,transparent);margin:0 auto 15px}
+#invitation .invitation-credit p{font-size:11px;letter-spacing:.1em;margin:0}
+#invitation .invitation-credit a{display:inline-block;font-family:'DM Sans',sans-serif;font-style:normal;font-size:11px;color:#7b694e;text-decoration:none;margin:0;text-underline-offset:4px}
+#invitation .invitation-credit a:hover{text-decoration:underline}
+#invitation .invitation-credit .credit-name{letter-spacing:.16em;font-weight:600}
+#invitation .credit-links{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:7px}
+#invitation .credit-links span{font-family:inherit;font-style:normal;font-size:11px;color:#b59a6b}
+@media(min-width:700px){.letter{padding:55px 58px 60px}.letter-top{width:185px;height:185px}.letter-bottom{width:175px;height:175px}.letter-brand{margin-bottom:40px}.letter-content>p{font-size:16px}.letter .theme p{font-size:40px}.letter h3{font-size:42px}.event-date .day{font-size:72px}.letter .event-date h3{font-size:29px}.letter .closing{font-size:47px}}
+@media(max-width:360px){.letter{padding-inline:30px}.letter-ornament{width:130px;height:130px}.letter .event{padding-inline:14px}.event-date{gap:10px}.event-date .day{padding-right:10px;font-size:55px}.letter .event-date h3{font-size:21px}}
