@@ -39,7 +39,7 @@
 .letter .event .maps-button{width:100%;text-decoration:none;color:var(--wine);background:transparent;border-color:#b9975f;margin-bottom:10px}
 .letter .event .small{font-size:11px;margin-top:10px}
 .letter .rule{margin:26px auto;width:120px;background:linear-gradient(90deg,transparent,#b08a40,transparent);position:relative}
-.letter .closing{font-family:'Great Vibes','Cormorant Garamond',serif;font-size:39px;font-weight:400;line-height:1.2;margin:27px 0 8px}
+.letter .closing{font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;font-weight:600;font-style:normal;letter-spacing:.06em;line-height:1.2;margin:27px 0 8px}
 .letter .closing+p{color:#294c39;font-size:14px;margin:0}
 .letter-content>.signoff{margin:27px 0 30px;font-size:13px;color:#294735}
 .letter .signoff strong{font-size:13px;line-height:1.7;letter-spacing:.04em;margin-top:9px}
