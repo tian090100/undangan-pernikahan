@@ -33,7 +33,7 @@ document.getElementById('calendar').addEventListener('click', () => {
 });
 document.getElementById('share').addEventListener('click',async()=>{
   const status=document.getElementById('status');
-  const text=`Shalom,\n\nDengan sukacita kami mengundang Bapak/Ibu/Saudara/i ${guest} untuk hadir dalam Perayaan Natal NATURE Se-Jabodetabek 2026.\n\nMinggu, 6 Desember 2026\nPukul 16.00 WIB s.d. selesai\nGedung Graha Dirgantara\nTema: Menjadi Terang dan Berdampak\n\nLokasi: https://maps.app.goo.gl/qMDxNgcQA6gLBnAC9?g_st=ic\n\nUndangan: ${location.href}\n\nTuhan Yesus memberkati.\nPanitia Natal 2026 NATURE Se-Jabodetabek`;
+  const text=`Syalom, dame ni Tuhanta Jesus Kristus ma na mandongani hita saluhutna. Horas ma di hamu angka natua-tua nami.\n\nTanpa mengurangi rasa hormat, parjolo hami mangido maaf molo marhite pesan WA on dope boi hami pasahathon gokhon dohot jou-jou tu natua tua nami. Marhite on, ro do hami anakkon muna manggokhon natua tua nami asa raphon hita mandohoti ulaon Pesta Natal nami.\n\n${location.href}`;
   try{if(navigator.share){await navigator.share({title:'Perayaan Natal NATURE 2026',text});}else{await navigator.clipboard.writeText(text);status.textContent='Pesan dan tautan undangan berhasil disalin.';}}
   catch(error){if(error.name!=='AbortError')status.textContent='Belum berhasil dibagikan. Silakan salin tautan dari browser.';}
 });
