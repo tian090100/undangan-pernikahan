@@ -1,9 +1,27 @@
 const params = new URLSearchParams(location.search);
 const guest = (params.get('to') || 'Tamu Undangan').trim().slice(0,160) || 'Tamu Undangan';
 document.getElementById('guest-name').textContent = guest;
+const music = document.getElementById('christmas-music');
+const musicToggle = document.getElementById('music-toggle');
+music.volume = 0.55;
+const syncMusic = () => {
+  const playing = !music.paused;
+  musicToggle.classList.toggle('is-playing', playing);
+  musicToggle.setAttribute('aria-pressed', String(playing));
+  musicToggle.setAttribute('aria-label', playing ? 'Jeda musik' : 'Putar musik');
+};
+music.addEventListener('play', syncMusic);
+music.addEventListener('pause', syncMusic);
+music.addEventListener('error', syncMusic);
+musicToggle.addEventListener('click', () => {
+  if (music.paused) music.play().catch(syncMusic);
+  else music.pause();
+});
 document.getElementById('open').addEventListener('click', () => {
   document.getElementById('invitation').hidden = false;
   document.getElementById('sampul').hidden = true;
+  musicToggle.hidden = false;
+  music.play().catch(syncMusic);
   window.scrollTo(0,0);
   const heading = document.querySelector('#undangan h2');
   heading.setAttribute('tabindex','-1'); heading.focus({preventScroll:true});
