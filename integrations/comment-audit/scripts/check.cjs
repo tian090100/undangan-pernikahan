@@ -13,6 +13,9 @@ const html=fs.readFileSync(path.join(root,'wedding/kokoh-jelita/index.html'),'ut
 // Compare with the reviewed pre-audit release, even after this feature is committed.
 const original=cp.execFileSync('git',['show','5c50036d80e137b1922a849f7208aea501277485:wedding/kokoh-jelita/index.html'],{cwd:root,encoding:'utf8'});
 const gpsFragment=fs.readFileSync(path.join(dir,'gps-ui-fragment.html'),'utf8').trim();
-if(html.split(gpsFragment).length!==2)throw Error('Exactly one approved opt-in GPS block required');
-if(html.replace(gpsFragment,'').slice(html.replace(gpsFragment,'').indexOf('<body')).replace(/\r\n/g,'\n')!==original.slice(original.indexOf('<body')).replace(/\r\n/g,'\n'))throw Error('Guest UI outside approved optional GPS block changed');
+if(html.split(gpsFragment).length!==2)throw Error('Exactly one short privacy line required');
+if(/gps-panel|share-gps|clear-gps|gps-status|Bagikan lokasi|Lokasi belum dibagikan/.test(html))throw Error('GPS panel must not be rendered in the guest form');
+const originalPrivacy='<p class="submission-privacy">Untuk menjaga keamanan buku tamu, alamat IP, waktu pengiriman, serta informasi dan ID acak browser dicatat secara privat oleh pengelola untuk menangani penyalahgunaan.</p>';
+const bodyOf=s=>s.slice(s.indexOf('<body')).replace(/\r\n/g,'\n');
+if(bodyOf(html.replace(gpsFragment,''))!==bodyOf(original.replace(originalPrivacy,'')))throw Error('Guest UI outside the privacy line changed');
 console.log('Syntax and guest UI invariant checks passed for '+files.length+' scripts.');

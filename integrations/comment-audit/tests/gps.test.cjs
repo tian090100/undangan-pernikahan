@@ -2,31 +2,55 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const {gps}=require('../gps.cjs'),{makeCommentHandler}=require('../server.cjs');
 const script=fs.readFileSync(path.resolve(__dirname,'../../../wedding/kokoh-jelita/guest-location.js'),'utf8');
 const sample=()=>({consent:true,purpose:'guestbook_security',notice_version:'gps-v1',latitude:0,longitude:0,accuracy_m:50,captured_at:new Date().toISOString()});
-function browser({enabled=true,denied=false,pending=false}={}){
- const elements=new Map(['share-gps','clear-gps','gps-status'].map(id=>[id,{hidden:false,disabled:false,textContent:'',listeners:{},addEventListener(n,f){this.listeners[n]=f;}}]));
+function browser({enabled=true,denied=false,pending=false,staleFirst=false,permission='granted'}={}){
+ const listeners={};
+ const openButton={addEventListener(n,f,options){listeners[n]={f,options};}};
  let calls=0,finish,requestedResolve;const requested=new Promise(resolve=>{requestedResolve=resolve;});
- const context={window:{isSecureContext:true,dapritaCommentAudit:{gpsEnabled:async()=>enabled}},document:{getElementById:id=>elements.get(id)},navigator:{geolocation:{getCurrentPosition(ok,fail,options){
-  calls++;assert.equal(options.maximumAge,0);assert.equal(options.timeout,10000);
-  finish=()=>denied?fail({code:1}):ok({coords:{latitude:0,longitude:0,accuracy:50},timestamp:Date.now()});
-  requestedResolve();
-  if(!pending)finish();
- }}},Date,Math,Promise};
- vm.runInNewContext(script,context);return {elements,api:context.window.dapritaGuestLocation,calls:()=>calls,
-  requested,click:()=>elements.get('share-gps').listeners.click(),cancel:()=>elements.get('clear-gps').listeners.click(),finish:()=>finish()};
+ const context={window:{isSecureContext:true,dapritaCommentAudit:{gpsEnabled:async()=>enabled}},
+  document:{getElementById:id=>id==='open-invitation'?openButton:null},
+  navigator:{permissions:{query:async()=>({state:permission})},
+   geolocation:{getCurrentPosition(ok,fail,options){
+    calls++;assert.equal(options.maximumAge,0);assert.equal(options.timeout,10000);
+    const stale=staleFirst&&calls===1;
+    finish=()=>denied?fail({code:1}):ok({coords:{latitude:0,longitude:0,accuracy:50},timestamp:Date.now()-(stale?600000:0)});
+    requestedResolve();
+    if(!pending)finish();
+   }}},Date,Math,Promise};
+ vm.runInNewContext(script,context);
+ let opened=false;
+ return {api:context.window.dapritaGuestLocation,calls:()=>calls,requested,
+  click(){const l=listeners.click;if(!l||(opened&&l.options?.once))return;opened=true;return l.f();},
+  finish:()=>finish()};
 }
-test('GPS never requested on page view or payload/submit without explicit opt-in',()=>{
- const b=browser();assert.equal(b.calls(),0);assert.equal(b.api.payload(),null);assert.equal(b.calls(),0);
+test('GPS never requested on page view or payload without opening the invitation',async()=>{
+ const b=browser();assert.equal(b.calls(),0);assert.equal(b.api.payload(),null);
+ assert.equal(await b.api.payloadForSubmit(),null);assert.equal(b.calls(),0);
  assert.doesNotMatch(script,/watchPosition|localStorage|sessionStorage|fetch\(/);
 });
-test('GPS requires user click plus permission; denial and disabled feature remain optional',async()=>{
- const yes=browser();await yes.click();assert.equal(yes.calls(),1);assert.equal(yes.api.payload().consent,true);
- const no=browser({denied:true});await no.click();assert.equal(no.api.payload(),null);assert.match(no.elements.get('gps-status').textContent,/tetap bisa mengirim/);
- const disabled=browser({enabled:false});await disabled.click();assert.equal(disabled.calls(),0);assert.equal(disabled.api.payload(),null);
+test('GPS is requested once when the invitation is opened; denial and disabled feature remain optional',async()=>{
+ const yes=browser();await yes.click();yes.click();assert.equal(yes.calls(),1);
+ assert.equal(yes.api.payload().consent,true);assert.equal(yes.api.payload().notice_version,'gps-v1');
+ const no=browser({denied:true});await no.click();assert.equal(no.api.payload(),null);
+ assert.equal(await no.api.payloadForSubmit(),null);assert.equal(no.calls(),1);
+ const disabled=browser({enabled:false});await disabled.click();assert.equal(disabled.calls(),0);
+ assert.equal(disabled.api.payload(),null);
 });
-test('cancel clears GPS and ignores a position callback that arrives later',async()=>{
+test('stale position is dropped and only refreshed silently when permission is already granted',async()=>{
+ const b=browser({staleFirst:true});await b.click();assert.equal(b.api.payload(),null);
+ const refreshed=await b.api.payloadForSubmit();assert.equal(b.calls(),2);assert.equal(refreshed.consent,true);
+ const revoked=browser({staleFirst:true,permission:'prompt'});await revoked.click();
+ assert.equal(await revoked.api.payloadForSubmit(),null);assert.equal(revoked.calls(),1);
+});
+test('clear ignores a position callback that arrives later',async()=>{
  const b=browser({pending:true});const waiting=b.click();await b.requested;
- b.cancel();b.finish();await waiting;assert.equal(b.api.payload(),null);assert.equal(b.elements.get('share-gps').disabled,false);
+ b.api.clear();b.finish();await waiting;assert.equal(b.api.payload(),null);
  const ready=browser();await ready.click();ready.api.clear();assert.equal(ready.api.payload(),null);
+});
+test('guest form has no GPS panel, only the short privacy line',()=>{
+ const html=fs.readFileSync(path.resolve(__dirname,'../../../wedding/kokoh-jelita/index.html'),'utf8');
+ assert.doesNotMatch(html,/gps-panel|share-gps|clear-gps|gps-status|Bagikan lokasi|Lokasi belum dibagikan|guest-location\.css/);
+ assert.equal(html.split('Data teknis dicatat untuk keamanan buku tamu.').length,2);
+ assert.match(html,/guest-location\.js\?v=2/);
 });
 test('GPS payload validation rejects missing consent, invalid coordinates and stale data',()=>{
  const good=gps({...sample(),extra:'must not persist'});assert.equal(good.source,'browser_geolocation');assert.equal(good.extra,undefined);

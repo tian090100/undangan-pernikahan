@@ -42,8 +42,20 @@ test('forged and expired admin tokens are rejected by authorization RPC',async()
  const r=response();await makeAdminHandler({env,store:{async rpc(){return{error:'unauthorized'}}}})({method:'POST',headers:{},body:{action:'list',token:'f'.repeat(64)}},r);assert.equal(r.statusCode,401);
 });
 test('cross-site POST cannot submit and unconfigured cookies fail closed',async()=>{
- const s=store(),h=makeCommentHandler({env,store:s,logger}),r=response();await h({method:'POST',headers:{origin:'https://evil.example'},body:comment()},r);assert.equal(r.statusCode,403);assert.equal(s.rows.length,0);
+ const s=store(),h=makeCommentHandler({env,store:s,logger}),r=response();await h({method:'POST',headers:{origin:'https://evil.example',host:'undangan-pernikahan-preview.vercel.app','sec-fetch-site':'cross-site'},body:comment()},r);assert.equal(r.statusCode,403);assert.equal(s.rows.length,0);
  const other=response();await makeCommentHandler({env:{},store:s,logger})({method:'GET',headers:{}},other);assert.equal(other.statusCode,503);
+});
+test('same-origin preview deployment can read GPS config; mismatched or insecure origins cannot',async()=>{
+ const s=store(),h=makeCommentHandler({env:{...env,AUDIT_GPS_ENABLED:'true'},store:s,logger});
+ const preview=response();await h({method:'GET',headers:{origin:'https://undangan-pernikahan-preview.vercel.app',host:'undangan-pernikahan-preview.vercel.app','sec-fetch-site':'same-origin'}},preview);
+ assert.equal(preview.statusCode,200);assert.deepEqual(preview.data,{auditEnabled:true,gpsEnabled:true});
+ const alias=response();await makeCommentHandler({env:{...env,AUDIT_GPS_ENABLED:'true',VERCEL_URL:'undangan-pernikahan-abc123-daprita.vercel.app',VERCEL_BRANCH_URL:'undangan-pernikahan-git-review-daprita.vercel.app'},store:s,logger})({method:'GET',headers:{origin:'https://undangan-pernikahan-git-review-daprita.vercel.app',host:'undangan-pernikahan-abc123-daprita.vercel.app','sec-fetch-site':'same-origin'}},alias);
+ assert.equal(alias.statusCode,200);assert.equal(alias.data.gpsEnabled,true);
+ for(const headers of [
+  {origin:'https://evil.example',host:'undangan-pernikahan-preview.vercel.app','sec-fetch-site':'cross-site'},
+  {origin:'http://undangan-pernikahan-preview.vercel.app',host:'undangan-pernikahan-preview.vercel.app','sec-fetch-site':'same-origin'},
+  {origin:'https://undangan-pernikahan-preview.vercel.app',host:'undangan-pernikahan-preview.vercel.app','sec-fetch-site':'cross-site'}
+ ]){const blocked=response();await h({method:'GET',headers},blocked);assert.equal(blocked.statusCode,403)}
 });
 test('background job requires a cron secret, never exposed to visitors',async()=>{const r=response();await makeJobsHandler({env:{CRON_SECRET:'fixture'}})({method:'GET',headers:{}},r);assert.equal(r.statusCode,401)});
 module.exports={response};
