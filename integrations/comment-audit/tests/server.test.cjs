@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const crypto=require('node:crypto');
-const {makeCommentHandler,makeAdminHandler,makeJobsHandler,enrich}=require('../server.cjs');
+const {makeCommentHandler,makeAdminHandler,makeJobsHandler,enrich,createStore}=require('../server.cjs');
 const {matchWatchlist}=require('../core.cjs');
 const env={VERCEL:'1',AUDIT_COOKIE_SECRET:'s'.repeat(48)},logger={warn(){},error(){}};
 function response(){return{headers:{},setHeader(k,v){this.headers[k.toLowerCase()]=v},end(b){this.text=b;this.data=JSON.parse(b)}}}
@@ -47,3 +47,11 @@ test('cross-site POST cannot submit and unconfigured cookies fail closed',async(
 });
 test('background job requires a cron secret, never exposed to visitors',async()=>{const r=response();await makeJobsHandler({env:{CRON_SECRET:'fixture'}})({method:'GET',headers:{}},r);assert.equal(r.statusCode,401)});
 module.exports={response};
+test('server store supports modern secret key without a non-JWT Bearer header and keeps legacy JWT support',async()=>{
+ for(const key of ['sb_secret_fixture-only','eyJfixture.legacy.signature']){
+  let headers;const store=createStore({SUPABASE_URL:'https://example.supabase.co',SUPABASE_SECRET_KEY:key},async(url,options)=>{headers=options.headers;assert.equal(url,'https://example.supabase.co/rest/v1/rpc/audit_comment_config');return Response.json({enabled:true});});
+  assert.deepEqual(await store.rpc('audit_comment_config',{}),{enabled:true});assert.equal(headers.apikey,key);
+  assert.equal(headers.Authorization,key.startsWith('eyJ')?'Bearer '+key:undefined);
+ }
+ await assert.rejects(createStore({SUPABASE_URL:'https://example.supabase.co',SUPABASE_SECRET_KEY:'sb_publishable_fixture'},()=>{throw Error('must not send');}).rpc('test',{}),/database_unconfigured/);
+});

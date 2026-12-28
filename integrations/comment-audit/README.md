@@ -102,7 +102,8 @@ formula injection. Audit/log asli tidak ditampilkan di endpoint publik.
 Isi hanya di environment server, jangan di client atau Git:
 
 - `SUPABASE_URL`
-- `SUPABASE_SERVICE_ROLE_KEY`
+- `SUPABASE_SECRET_KEY` (format server key baru; disarankan)
+- `SUPABASE_SERVICE_ROLE_KEY` (fallback JWT lama jika secret key baru tidak diisi)
 - `AUDIT_COOKIE_SECRET` (minimal 32 karakter acak; ubah hanya saat rotasi terencana)
 - `AUDIT_LOG_ENABLED` (opsional, default true; false mematikan metadata/watchlist baru)
 - `AUDIT_GPS_ENABLED` (default false; true mengizinkan fitur GPS opt-in yang diminta kemudian)

@@ -4,9 +4,10 @@ const {enrich}=require('./ip-enrichment.cjs');
 const {gps}=require('./gps.cjs');
 const clip=(s,n)=>typeof s==='string'?s.slice(0,n):null;
 function createStore(env,fetcher=fetch){return {async rpc(name,params){
- if(!env.SUPABASE_URL||!env.SUPABASE_SERVICE_ROLE_KEY)throw Error('database_unconfigured');
+ const key=env.SUPABASE_SECRET_KEY||env.SUPABASE_SERVICE_ROLE_KEY;
+ if(!env.SUPABASE_URL||!key||(!key.startsWith('sb_secret_')&&!key.startsWith('eyJ')))throw Error('database_unconfigured');
  const url=new URL(env.SUPABASE_URL);if(url.protocol!=='https:')throw Error('database_unconfigured');
- const response=await fetcher(url.origin+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:env.SUPABASE_SERVICE_ROLE_KEY,Authorization:'Bearer '+env.SUPABASE_SERVICE_ROLE_KEY,'Content-Type':'application/json'},body:JSON.stringify(params),signal:AbortSignal.timeout(12000)});
+ const response=await fetcher(url.origin+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:key,...(key.startsWith('eyJ')?{Authorization:'Bearer '+key}:{}),'Content-Type':'application/json'},body:JSON.stringify(params),signal:AbortSignal.timeout(12000)});
  if(!response.ok)throw Error('database_unavailable');return response.json();
  }};}
 function respond(res,status,data){res.statusCode=status;res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.end(JSON.stringify(data))}
