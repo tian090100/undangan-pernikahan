@@ -26,6 +26,10 @@ Git. Jangan menggunakan git add .; pilih file sumber rilis dengan sengaja.
 4. Terapkan migration teruji bersama cutover terkoordinasi. Migration menutup
    INSERT anonymous lama; tab frontend lama perlu refresh. Jangan terapkan SQL
    sendirian sebelum API baru siap menerima kiriman.
+   Pada rilis bertahap, phase one memuat schema/RPC dari migration tanpa baris
+   REVOKE INSERT terakhir. Setelah API produksi terverifikasi, phase two menerapkan
+   REVOKE tersebut. Ini mempertahankan jalur lama selama perpindahan, lalu menutup
+   bypass anonymous dengan kondisi akhir yang sama seperti migration sumber.
 5. Buat akun pengelola daprita dan ACL khusus kokoh-jelita. Jangan memberi akses
    audit Kokoh–Jelita kepada akun customer lama rexyindah. Kredensial hanya dibagikan
    privat kepada pengelola; tidak ada password/service key di frontend atau Git.
