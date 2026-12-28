@@ -1,5 +1,9 @@
 # Admin Audit Ucapan Daprita — frontend
 
+Status terkini: admin produksi sudah tersambung, lihat
+`integrations/comment-audit/DEPLOYED.md` pada root repo. Keterangan belum live pada
+laporan awal MuseAI di bawah adalah catatan historis, bukan status produksi sekarang.
+
 Frontend admin statis (HTML/CSS/JavaScript module, tanpa framework dan tanpa
 dependency runtime) untuk kontrak backend `POST /api/comment-admin` pada
 `API.md` paket handoff. Backend belum aktif di produksi; frontend ini belum

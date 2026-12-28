@@ -1,4 +1,7 @@
-# Enrichment IP gratis — revisi lokal
+# Enrichment IP gratis
+
+Status terkini: aktif di produksi dengan provider ipwhois gratis, lihat DEPLOYED.md.
+Catatan belum deploy di bawah merekam tahap pengembangan sebelumnya.
 
 Belum commit/push/deploy atau menjalankan SQL pada database produksi. Halaman tamu
 dan pengiriman ucapan tidak berubah. Konfigurasi server belum dipasang di Vercel.

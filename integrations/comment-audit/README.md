@@ -1,6 +1,7 @@
-# Audit log ucapan — revisi lokal untuk review
+# Audit log ucapan — Daprita
 
-Belum di-commit, di-push, di-deploy, atau diterapkan ke database produksi.
+Status terkini: aktif di produksi sejak28Desember2026; lihat DEPLOYED.md. Catatan
+lokal/review pada bagian historis di bawah merekam tahap pengembangan sebelumnya.
 
 ## Stack dan cakupan
 

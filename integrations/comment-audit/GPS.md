@@ -1,4 +1,7 @@
-# GPS opsional dengan persetujuan — revisi lokal
+# GPS opsional dengan persetujuan
+
+Status terkini: aktif di produksi, lihat DEPLOYED.md. Status belum deploy pada
+catatan tahap pengembangan di bawah bersifat historis.
 
 User secara eksplisit meminta GPS dan mengizinkan browser meminta izin. Ini
 menggantikan batasan awal tanpa GPS hanya untuk fitur opt-in yang dijelaskan di sini.
