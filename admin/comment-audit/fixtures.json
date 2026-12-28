@@ -1,0 +1,71 @@
+{
+  "fixture_only": true,
+  "list": {
+    "comments": [
+      {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "created_at": "2026-12-27T03:04:05.123Z",
+        "name": "Tamu fixture held",
+        "attendance": "Hadir",
+        "guests": 2,
+        "message": "Ucapan sopan uji tahan untuk pengujian staging.",
+        "is_hidden": true,
+        "moderation_status": "held",
+        "deleted_at": null,
+        "received_at": "2026-12-27T03:04:05.123Z",
+        "invitation_id": "kokoh-jelita",
+        "ip_address": "192.0.2.10",
+        "ip_source": "vercel:x-forwarded-for",
+        "source_port": null,
+        "source_port_status": "not_exposed_by_vercel",
+        "user_agent": "Mozilla/5.0 (Fixture device; example only)",
+        "client_hints": {"ua": "Fixture browser", "platform": "Fixture OS", "mobile": "?1"},
+        "accept_language": "id-ID,id;q=0.9",
+        "referer_path": "https://example.invalid/wedding/kokoh-jelita/",
+        "page_url": "https://example.invalid/wedding/kokoh-jelita/",
+        "guest_label": "Tamu fixture",
+        "request_id": "fixture-request-not-real",
+        "visitor_id": "00000000-0000-4000-8000-000000000002",
+        "session_id": "00000000-0000-4000-8000-000000000003",
+        "browser_id": null,
+        "fingerprint_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fingerprint_summary": {"screen":"390x844","viewport":"390x720","timezone":"Asia/Jakarta","language":"id-ID","platform":"Fixture"},
+        "match_reasons": [{"id":"00000000-0000-4000-8000-000000000010","type":"keyword","value":"uji tahan","reason":"Fixture pengujian"}],
+        "enrichment": {"status":"done","provider":"fixture","snapshot_at":"2026-12-27T04:00:00Z","asn":64500,"isp":"Example network — dummy","city":"Kota contoh — bukan lokasi nyata","country":"Indonesia","vpn":null,"proxy":null},
+        "alert_status":"server_log",
+        "evidence_preserved":true
+      },
+      {
+        "id":"00000000-0000-4000-8000-000000000004",
+        "created_at":"2026-12-26T01:00:00Z",
+        "name":"Tamu lama tanpa audit",
+        "attendance":"Berhalangan hadir",
+        "guests":1,
+        "message":"Selamat menempuh hidup baru. Ini data dummy.",
+        "is_hidden":false,
+        "moderation_status":"published",
+        "deleted_at":null,
+        "received_at":null,"invitation_id":null,"ip_address":null,"ip_source":null,
+        "source_port":null,"source_port_status":null,"user_agent":null,"client_hints":null,
+        "accept_language":null,"referer_path":null,"page_url":null,"guest_label":null,
+        "request_id":null,"visitor_id":null,"session_id":null,"browser_id":null,
+        "fingerprint_hash":null,"fingerprint_summary":null,"match_reasons":null,
+        "enrichment":null,"alert_status":null,"evidence_preserved":null
+      },
+      {
+        "id":"00000000-0000-4000-8000-000000000005",
+        "created_at":"2026-12-25T01:00:00Z",
+        "name":"Tamu fixture soft-delete",
+        "attendance":"Hadir","guests":1,
+        "message":"Contoh bukti yang tetap disimpan setelah soft-delete.",
+        "is_hidden":true,"moderation_status":"held","deleted_at":"2026-12-27T05:00:00Z",
+        "invitation_id":"kokoh-jelita","ip_address":"198.51.100.20",
+        "match_reasons":[],"enrichment":{"status":"failed"},"evidence_preserved":true
+      }
+    ]
+  },
+  "emptyList":{"comments":[]},
+  "watchlist":{"watchlist":[{"id":"00000000-0000-4000-8000-000000000010","type":"keyword","value":"uji tahan","reason":"Fixture pengujian","is_active":true,"created_at":"2026-12-27T02:00:00Z"}]},
+  "ok":{"ok":true},
+  "errors":{"unauthorized":{"error":"unauthorized"},"forbidden":{"error":"forbidden"},"unavailable":{"error":"unavailable"}}
+}

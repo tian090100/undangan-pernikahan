@@ -6,3 +6,13 @@ dokumen-klien/
 
 # Local design workspace and drafts
 figma-workspace/
+
+# Generated previews, private release material, and local review/handoff archives
+dist-production/
+review/
+handoff/
+release-private/
+.vercel/
+node_modules/
+.env*
+!.env.example

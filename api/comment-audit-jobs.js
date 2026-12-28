@@ -1,0 +1,1 @@
+module.exports=require('../integrations/comment-audit/server.cjs').makeJobsHandler();

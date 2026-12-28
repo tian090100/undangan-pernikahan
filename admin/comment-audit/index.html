@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Audit Ucapan — Daprita Wedding Creative</title>
+  <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Login -->
+    <section id="login-view" class="login-view" aria-labelledby="login-title">
+      <div class="login-card">
+        <p class="eyebrow">Daprita Wedding Creative</p>
+        <h1 id="login-title">Audit Ucapan</h1>
+        <p class="muted">Masuk dengan akun admin yang memiliki akses audit komentar. Sesi hanya disimpan di memori browser ini; refresh halaman akan meminta login lagi.</p>
+        <form id="login-form" novalidate>
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" maxlength="80" required>
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+          <p id="login-error" class="alert alert-error" role="alert" hidden></p>
+          <button id="login-submit" class="btn btn-primary btn-block" type="submit">Masuk</button>
+        </form>
+        <p class="fineprint">IP dan fingerprint adalah petunjuk korelasi, bukan bukti identitas. Lokasi IP hanya perkiraan.</p>
+      </div>
+    </section>
+
+    <!-- Admin -->
+    <section id="admin-view" class="admin-view" hidden>
+      <header class="topbar">
+        <div class="topbar-title">
+          <p class="eyebrow">Daprita Wedding Creative</p>
+          <h1>Audit Ucapan</h1>
+        </div>
+        <div class="topbar-actions">
+          <span id="session-note" class="session-note"></span>
+          <button id="refresh-btn" class="btn btn-ghost" type="button">Muat ulang</button>
+          <button id="logout-btn" class="btn btn-ghost" type="button">Keluar</button>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="Bagian admin">
+        <button id="tab-comments" class="tab is-active" type="button" aria-pressed="true">Ucapan</button>
+        <button id="tab-watchlist" class="tab" type="button" aria-pressed="false">Watchlist</button>
+      </nav>
+
+      <main>
+        <!-- Comments -->
+        <section id="comments-panel" aria-label="Daftar ucapan">
+          <div class="toolbar card">
+            <div id="filter-group" class="segmented" role="group" aria-label="Filter status"></div>
+            <label class="switch-row" for="hits-toggle">
+              <input id="hits-toggle" type="checkbox">
+              <span>Hanya watchlist hits</span>
+            </label>
+          </div>
+
+          <p id="list-summary" class="list-summary" aria-live="polite"></p>
+          <div id="list-alert" class="alert alert-error" role="alert" hidden>
+            <span id="list-alert-text"></span>
+            <button id="list-retry" class="btn btn-small" type="button">Coba lagi</button>
+          </div>
+
+          <div id="comment-list" class="comment-list"></div>
+
+          <div id="list-empty" class="empty card" hidden>
+            <h2>Tidak ada ucapan</h2>
+            <p class="muted">Tidak ada ucapan yang cocok dengan filter ini.</p>
+          </div>
+
+          <div class="pagination">
+            <button id="load-more-btn" class="btn btn-primary" type="button" hidden>Muat 100 berikutnya</button>
+            <p id="pagination-note" class="muted" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <!-- Watchlist -->
+        <section id="watchlist-panel" aria-label="Pengelolaan watchlist" hidden>
+          <div class="watch-layout">
+            <form id="watch-form" class="card watch-form" novalidate>
+              <h2>Tambah / ubah entri</h2>
+              <p class="muted">Pasangan jenis + nilai yang sama akan diperbarui (upsert), bukan diduplikasi. Mengganti nilai berarti entri baru; nonaktifkan entri lama bila perlu. Tidak ada hapus permanen.</p>
+              <label for="watch-type">Jenis</label>
+              <select id="watch-type" name="type"></select>
+              <p id="watch-hint" class="hint"></p>
+              <label for="watch-value">Nilai</label>
+              <input id="watch-value" name="value" type="text" maxlength="200" required autocomplete="off" spellcheck="false">
+              <label for="watch-reason">Alasan</label>
+              <textarea id="watch-reason" name="reason" maxlength="500" rows="3"></textarea>
+              <label class="switch-row" for="watch-active">
+                <input id="watch-active" type="checkbox" checked>
+                <span>Aktif</span>
+              </label>
+              <p id="watch-error" class="alert alert-error" role="alert" hidden></p>
+              <button id="watch-submit" class="btn btn-primary btn-block" type="submit">Simpan watchlist</button>
+              <button id="watch-reset" class="btn btn-ghost btn-block" type="button">Bersihkan form</button>
+            </form>
+
+            <div class="watch-list-wrap">
+              <div id="watch-alert" class="alert alert-error" role="alert" hidden>
+                <span id="watch-alert-text"></span>
+                <button id="watch-retry" class="btn btn-small" type="button">Coba lagi</button>
+              </div>
+              <div id="watch-list" class="watch-list"></div>
+              <div id="watch-empty" class="empty card" hidden>
+                <h2>Watchlist kosong</h2>
+                <p class="muted">Belum ada entri watchlist.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer muted">
+        IP, fingerprint, dan nama pada link adalah petunjuk korelasi, bukan bukti identitas. Lokasi IP hanya perkiraan kota. Port sumber tidak tersedia dari Vercel.
+      </footer>
+    </section>
+  </div>
+
+  <!-- Detail drawer -->
+  <div id="drawer-backdrop" class="backdrop" hidden></div>
+  <aside id="detail-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="drawer-head">
+      <h2 id="detail-title">Detail ucapan</h2>
+      <button id="detail-close" class="btn btn-ghost" type="button" aria-label="Tutup detail">Tutup</button>
+    </div>
+    <div id="detail-body" class="drawer-body"></div>
+  </aside>
+
+  <!-- Confirm modal -->
+  <div id="confirm-backdrop" class="backdrop backdrop-top" hidden>
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <h2 id="confirm-title">Konfirmasi</h2>
+      <p id="confirm-text"></p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="btn btn-ghost" type="button">Batal</button>
+        <button id="confirm-ok" class="btn btn-primary" type="button">Ya, lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>

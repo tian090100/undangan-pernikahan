@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/build-production.cjs",
+  "outputDirectory": "dist-production",
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 60
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/comment-audit-jobs",
+      "schedule": "0 3 * * *"
+    }
+  ]
+}

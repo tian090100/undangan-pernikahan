@@ -1,0 +1,9 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const script=fs.readFileSync(path.resolve(__dirname,'../../../wedding/kokoh-jelita/comment-fingerprint.js'),'utf8');
+function context(enabled=true){let canvasCalls=0;const ctx={window:{},fetch:async()=>({ok:true,json:async()=>({auditEnabled:enabled})}),AbortController,setTimeout,clearTimeout,TextEncoder,Uint8Array,crypto:crypto.webcrypto,
+ screen:{width:390,height:844},innerWidth:390,innerHeight:844,devicePixelRatio:3,navigator:{language:'id-ID',languages:['id-ID'],platform:'iPhone',maxTouchPoints:5,hardwareConcurrency:6},
+ document:{createElement(){canvasCalls++;return{width:0,height:0,getContext(kind){return kind==='2d'?{fillRect(){},fillText(){}}:null},toDataURL(){return 'data:image/png;base64,fixture'}}}}};vm.runInNewContext(script,ctx);return{ctx,calls:()=>canvasCalls}}
+test('page view sets up cookie request but never computes a fingerprint',async()=>{const c=context();await Promise.resolve();assert.equal(c.calls(),0)});
+test('submit computes a bounded hash/summary only, never sends raw canvas data',async()=>{const c=context();const result=await c.ctx.window.dapritaCommentAudit.fingerprint();assert.match(result.hash,/^[a-f0-9]{64}$/);assert(c.calls()>0);assert.deepEqual(Object.keys(result).sort(),['hash','summary']);assert(!JSON.stringify(result).includes('base64'));assert(!JSON.stringify(result).includes('hardwareConcurrency'))});
+test('disabled audit never creates a canvas even at submit',async()=>{const c=context(false);assert.equal(await c.ctx.window.dapritaCommentAudit.fingerprint(),null);assert.equal(c.calls(),0)});
+test('blocked WebCrypto/canvas returns null without blocking submission',async()=>{const c=context();c.ctx.crypto={};assert.equal(await c.ctx.window.dapritaCommentAudit.fingerprint(),null)});
