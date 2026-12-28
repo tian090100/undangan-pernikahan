@@ -9,28 +9,37 @@ Belum deploy, mengubah database produksi, atau mengaktifkan pencatatan tamu nyat
 
 ## Alur tamu
 
-- Satu blok tambahan di form ucapan menjelaskan tujuan keamanan, akses privat
-  pengelola, retensi90hari dan pengecualian bukti kasus. Bagian undangan lain sama.
-- Tombol `Setuju & bagikan lokasi` adalah pilihan terpisah; bukan syarat membuka
-  undangan, melihat lokasi acara, atau mengirim ucapan. Tidak ada prompt saat pageview.
-- Sesudah klik, browser meminta izin (atau memakai izin sebelumnya). Satu koordinat
-  perangkat diperoleh dengan getCurrentPosition, timeout10detik, maximumAge0.
-  Tidak memakai watchPosition, pelacakan berulang, storage lokal, atau lookup pihak ketiga.
-- Koordinat hanya di memori sampai submit. Tombol batalkan menghapusnya, termasuk
-  mengabaikan callback yang datang terlambat. Izin ditolak/error tidak memblokir RSVP.
-- Tidak ada request lokasi ke server pada klik tombol. Payload lokasi baru dikirim
-  bersama ucapan jika bersedia; dibersihkan setelah konfirmasi sukses. Lokasi lebih
-  dari5menit tidak dikirim. Coba ulang komentar yang sama tetap idempotent dan
-  mempertahankan metadata kiriman pertama, bukan memperbarui lokasi diam-diam.
+- Form ucapan tidak lagi menampilkan blok penjelasan lokasi, tombol
+  `Setuju & bagikan lokasi`, status lokasi, atau paragraf keamanan panjang.
+  Yang tersisa satu baris kecil: “Data teknis dicatat untuk keamanan buku
+  tamu.” Baris ini masih dapat diubah pengelola.
+- Prompt izin lokasi browser dipicu sekali saat tamu klik `Buka Undangan`,
+  bukan saat page load dan bukan dari form. Prompt browser adalah langkah
+  persetujuannya; menolak, timeout, atau sensor tidak tersedia tidak
+  menghalangi membuka undangan maupun mengirim ucapan.
+- Satu koordinat perangkat diperoleh dengan getCurrentPosition, timeout
+  10 detik, maximumAge0. Tidak memakai watchPosition, pelacakan berulang,
+  storage lokal, atau lookup pihak ketiga. Tidak ada koordinat
+  default/contoh/fallback: koordinat hanya berasal dari callback geolocation
+  sesi/perangkat yang sama, lengkap accuracy dan timestamp capture.
+- Koordinat hanya di memori sampai submit dan tidak dikirim ke server hanya
+  karena tamu membuka undangan. Payload lokasi baru dikirim bersama ucapan;
+  dibersihkan setelah konfirmasi sukses. Lokasi lebih dari 5 menit tidak
+  dikirim apa adanya: saat submit, posisi hanya diperbarui diam-diam bila
+  izin browser sudah granted, sehingga submit tidak memicu prompt kedua.
+  Coba ulang komentar yang sama tetap idempotent dan mempertahankan metadata
+  kiriman pertama, bukan memperbarui lokasi diam-diam.
 
 ## Penyimpanan dan admin
 
 Server flag `AUDIT_GPS_ENABLED=true` serta audit enabled harus aktif. GET konfigurasi
-memberi gpsEnabled untuk tombol; server mengabaikan GPS jika flag tidak aktif.
-Jika flag mati, tombol menjelaskan GPS belum tersedia dan ucapan tetap dapat dikirim.
+memberi gpsEnabled untuk pemicu klik Buka Undangan; server mengabaikan GPS jika
+flag tidak aktif. Jika flag mati, tidak ada prompt dan ucapan tetap dapat dikirim.
 
 Payload tervalidasi membutuhkan consent=true, purpose=guestbook_security,
-notice_version=gps-v1, latitude/longitude finite dalam batas, accuracy_m0..100000,
+notice_version=gps-v1 (tetap dipertahankan agar kompatibel dengan constraint
+database produksi; menaikkan versi pemberitahuan memerlukan migration
+constraint terlebih dahulu), latitude/longitude finite dalam batas, accuracy_m0..100000,
 dan captured_at UTC segar. Payload berlebih/invalid menjadi null, bukan gagal submit.
 Server hanya menyimpan field whitelist dan source=browser_geolocation.
 
@@ -47,14 +56,18 @@ Pengelola tidak diberi tautan peta otomatis yang mengirim koordinat ke pihak ket
 
 ## File dan uji
 
-- wedding/kokoh-jelita/guest-location.js + .css; blok opt-in di index.html.
+- wedding/kokoh-jelita/guest-location.js; baris privasi kecil di index.html
+  (guest-location.css dihapus bersama panelnya).
 - wishes.js mengirim GPS opsional; fingerprint helper mengekspos gpsEnabled saja.
 - gps.cjs, server.cjs, migration.sql, detail admin dan export privat.
-- gps-ui-fragment.html adalah snapshot blok yang disetujui. Check membuktikan body
-  di luar blok ini tetap identik dengan HEAD; bukan klaim tidak ada perubahan UI.
+- gps-ui-fragment.html adalah snapshot baris privasi yang disetujui. Check
+  membuktikan body di luar baris ini tetap identik dengan rilis pra-audit dan
+  panel GPS tidak dirender; bukan klaim tidak ada perubahan UI.
 
-33tes backend/browser GPS lulus, termasuk tidak ada prompt saat pageview, izin
-ditolak, flag mati, batal/callback terlambat, validasi dan respons publik tanpaGPS.
+Test backend/browser GPS mencakup tidak ada prompt saat pageview, prompt sekali
+saat klik Buka Undangan, izin ditolak, flag mati, posisi kedaluwarsa yang hanya
+diperbarui bila izin sudah granted, callback terlambat setelah clear, panel
+tidak tampil, validasi dan respons publik tanpa GPS.
 29pemeriksaan PostgreSQL terisolasi lulus, termasuk GPS privat/export dan data lama.
 18script syntax/invariant dan15tes produksi/output/share lulus. Build25halaman,
 233file,179.03MiB. Admin regression terpisah lulus; belum ada uji izin GPS nyata di
