@@ -1,6 +1,0 @@
-.gps-panel{margin:18px 0;padding:16px;border:1px solid rgba(90,31,48,.2);text-align:left}
-.gps-panel p{font-size:12px;line-height:1.7;margin:0 0 12px;overflow-wrap:anywhere}
-.gps-panel .gps-actions{display:flex;flex-wrap:wrap;gap:8px}
-.gps-panel .button{font-size:12px;max-width:100%;white-space:normal}
-.gps-panel #gps-status{margin:12px 0 0}
-.gps-panel [hidden]{display:none!important}
