@@ -49,6 +49,8 @@ test('same-origin preview deployment can read GPS config; mismatched or insecure
  const s=store(),h=makeCommentHandler({env:{...env,AUDIT_GPS_ENABLED:'true'},store:s,logger});
  const preview=response();await h({method:'GET',headers:{origin:'https://undangan-pernikahan-preview.vercel.app',host:'undangan-pernikahan-preview.vercel.app','sec-fetch-site':'same-origin'}},preview);
  assert.equal(preview.statusCode,200);assert.deepEqual(preview.data,{auditEnabled:true,gpsEnabled:true});
+ const alias=response();await makeCommentHandler({env:{...env,AUDIT_GPS_ENABLED:'true',VERCEL_URL:'undangan-pernikahan-abc123-daprita.vercel.app',VERCEL_BRANCH_URL:'undangan-pernikahan-git-review-daprita.vercel.app'},store:s,logger})({method:'GET',headers:{origin:'https://undangan-pernikahan-git-review-daprita.vercel.app',host:'undangan-pernikahan-abc123-daprita.vercel.app','sec-fetch-site':'same-origin'}},alias);
+ assert.equal(alias.statusCode,200);assert.equal(alias.data.gpsEnabled,true);
  for(const headers of [
   {origin:'https://evil.example',host:'undangan-pernikahan-preview.vercel.app','sec-fetch-site':'cross-site'},
   {origin:'http://undangan-pernikahan-preview.vercel.app',host:'undangan-pernikahan-preview.vercel.app','sec-fetch-site':'same-origin'},
